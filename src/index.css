@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局基础 ===== */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-bg text-fg antialiased;
+    font-family: "DengXian", "Deng", "等线", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+}
+
+/* ===== 主题：经典咨询蓝（等线字体） ===== */
+:root {
+  --color-primary: #0B1E3D;
+  --color-primary-light: #132B52;
+  --color-primary-dark: #06142C;
+  --color-accent: #2563EB;
+  --color-accent-light: #3B82F6;
+  --color-accent-subtle: #DBEAFE;
+  --color-accent-hover: #1D4ED8;
+  --color-bg: #F8FAFC;
+  --color-bg-alt: #F1F5F9;
+  --color-bg-card: #FFFFFF;
+  --color-bg-hover: #F1F5F9;
+  --color-bg-sidebar: #F8FAFC;
+  --color-fg: #0B1E3D;
+  --color-fg-secondary: #475569;
+  --color-fg-muted: #94A3B8;
+  --color-fg-inverse: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-border-hover: #CBD5E1;
+  --color-success: #16A34A;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+  --color-info: #2563EB;
+  --color-info-bg: #DBEAFE;
+  --shadow-sm: 0 1px 2px rgba(11, 30, 61, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(11, 30, 61, 0.07), 0 2px 4px -2px rgba(11, 30, 61, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(11, 30, 61, 0.08), 0 4px 6px -4px rgba(11, 30, 61, 0.04);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* 等线字体栈 */
+  --font-heading: "DengXian", "Deng", "等线", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-body: "DengXian", "Deng", "等线", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* ===== Tailwind 自定义工具类 ===== */
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-fg-muted); border-radius: 3px; opacity: 0.5; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-fg-secondary); }
+
+/* ===== Typing indicator ===== */
+.typing-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background-color: var(--color-fg-muted);
+  animation: typing 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== 通用动画 ===== */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 匹配动画 ===== */
+@keyframes matchShuffle {
+  0% { transform: translateY(0); opacity: 1; }
+  25% { transform: translateY(-6px); opacity: 0.6; }
+  50% { transform: translateY(0); opacity: 1; }
+  75% { transform: translateY(6px); opacity: 0.6; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes matchReveal {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes matchSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ===== 入场气泡动画 ===== */
+@keyframes bubbleIn {
+  0% { transform: translateY(12px) scale(0.9); opacity: 0; }
+  60% { transform: translateY(-2px) scale(1.02); opacity: 0.8; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes bubbleOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+.animate-bubble-in {
+  animation: bubbleIn 0.5s ease-out forwards;
+}
+.animate-bubble-out {
+  animation: bubbleOut 0.4s ease-in forwards;
+}
+
+/* ===== 计时器中心 → 右上角动画 ===== */
+@keyframes timerCenterIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes timerFlyToCorner {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(50vw - 120px), calc(-45vh + 30px)) scale(0.5);
+    opacity: 0;
+  }
+}
+.animate-timer-center-in {
+  animation: timerCenterIn 0.6s ease-out forwards;
+}
+.animate-timer-fly {
+  animation: timerFlyToCorner 0.7s ease-in-out forwards;
+}
+
+/* ===== 案例卡片展开动画 ===== */
+@keyframes caseExpand {
+  0% { max-height: 0; opacity: 0; margin-top: 0; }
+  100% { max-height: 500px; opacity: 1; margin-top: 12px; }
+}
+
+/* ===== 准备好了按钮脉冲 ===== */
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+}
+.animate-ready-pulse {
+  animation: readyPulse 2s infinite;
+}
+
+/* ===== 计时器呼吸动画 ===== */
+@keyframes timerBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.animate-timer-breathe {
+  animation: timerBreathe 2s ease-in-out infinite;
+}
+
+/* ===== 秘密延长按钮 ===== */
+.extend-hint {
+  transition: opacity 2s ease;
+}
+.extend-hint:hover {
+  opacity: 1 !important;
+  transition: opacity 0.2s ease;
+}

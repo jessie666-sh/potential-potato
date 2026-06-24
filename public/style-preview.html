@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>群面模拟平台 - 风格选择</title>
+<style>
+  /* 全局使用等线 / 系统无衬线字体 */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "DengXian", "Deng", "等线", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+    background: #F0F2F5;
+    color: #1a1a2e;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Header ===== */
+  .page-header {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0 48px;
+  }
+  .page-header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #1a1a2e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #2563EB;
+  }
+  .user-badge {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #E8EDF5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* ===== Main Content ===== */
+  .main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px;
+  }
+  .title-section {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .title-section h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+  .title-section p {
+    font-size: 15px;
+    color: #777;
+  }
+
+  /* ===== Style Cards ===== */
+  .styles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .style-card {
+    background: #fff;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .style-card:hover {
+    border-color: #2563EB;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .style-card.selected {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+
+  .style-card-label {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #fff;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    z-index: 2;
+  }
+  .style-card.selected .style-card-label {
+    background: #2563EB;
+    color: #fff;
+    border-color: #2563EB;
+  }
+
+  /* ===== Mockup Preview Area ===== */
+  .mockup {
+    padding: 28px;
+  }
+  .mockup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .mockup-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .mockup-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Mockup: Sidebar */
+  .mockup-body {
+    display: flex;
+    gap: 20px;
+  }
+  .mockup-sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .mockup-sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .mockup-nav-item {
+    height: 10px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .mockup-nav-item.active { width: 85%; }
+  .mockup-nav-item:not(.active) { width: 60%; opacity: 0.5; }
+
+  /* Mockup: Main */
+  .mockup-main {
+    flex: 1;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .mockup-main-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .mockup-info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .mockup-info-card {
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .mockup-info-card-title {
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .mockup-info-card-value {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* Mockup: Chat area */
+  .mockup-chat {
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .mockup-msg {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mockup-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .mockup-msg-bubble {
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    max-width: 70%;
+  }
+  .mockup-input {
+    height: 32px;
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+
+  /* ===== Style-specific themes ===== */
+
+  /* Style 1: McKinsey-Inspired (Navy & White) */
+  .theme-1 .mockup { background: #F7F8FA; }
+  .theme-1 .mockup-title { color: #0B1E3D; }
+  .theme-1 .mockup-badge { background: #0B1E3D; color: #fff; }
+  .theme-1 .mockup-sidebar { background: #0B1E3D; }
+  .theme-1 .mockup-sidebar-label { color: rgba(255,255,255,0.5); }
+  .theme-1 .mockup-nav-item { background: rgba(255,255,255,0.18); }
+  .theme-1 .mockup-nav-item.active { background: #fff; }
+  .theme-1 .mockup-main { background: #fff; border: 1px solid #E5E8EC; }
+  .theme-1 .mockup-main-title { color: #0B1E3D; }
+  .theme-1 .mockup-info-card { background: #F0F3F7; }
+  .theme-1 .mockup-info-card-title { color: #6B7B8D; }
+  .theme-1 .mockup-info-card-value { color: #0B1E3D; }
+  .theme-1 .mockup-chat { background: #F7F8FA; }
+  .theme-1 .mockup-avatar { background: #C5D0DE; }
+  .theme-1 .mockup-msg-bubble { background: #fff; color: #1a1a2e; }
+  .theme-1 .mockup-input { background: #fff; border: 1px solid #DDE1E7; }
+
+  /* Style 2: BCG-Inspired (White & Green) */
+  .theme-2 .mockup { background: #FAFBFA; }
+  .theme-2 .mockup-title { color: #1A2E1A; }
+  .theme-2 .mockup-badge { background: #1E5631; color: #fff; }
+  .theme-2 .mockup-sidebar { background: #1A2E1A; }
+  .theme-2 .mockup-sidebar-label { color: rgba(255,255,255,0.45); }
+  .theme-2 .mockup-nav-item { background: rgba(255,255,255,0.15); }
+  .theme-2 .mockup-nav-item.active { background: #4CAF50; }
+  .theme-2 .mockup-main { background: #fff; border: 1px solid #E8EDE9; }
+  .theme-2 .mockup-main-title { color: #1A2E1A; }
+  .theme-2 .mockup-info-card { background: #F2F6F2; }
+  .theme-2 .mockup-info-card-title { color: #6B8B6D; }
+  .theme-2 .mockup-info-card-value { color: #1E5631; }
+  .theme-2 .mockup-chat { background: #F8FAF8; }
+  .theme-2 .mockup-avatar { background: #C8D8C9; }
+  .theme-2 .mockup-msg-bubble { background: #fff; color: #1a1a2e; }
+  .theme-2 .mockup-input { background: #fff; border: 1px solid #DDE5DE; }
+
+  /* Style 3: Big 4 Professional (Dark Blue & Gold) */
+  .theme-3 .mockup { background: #F5F6F8; }
+  .theme-3 .mockup-title { color: #1C2743; }
+  .theme-3 .mockup-badge { background: #1C2743; color: #D4A853; }
+  .theme-3 .mockup-sidebar { background: #1C2743; }
+  .theme-3 .mockup-sidebar-label { color: rgba(255,255,255,0.45); }
+  .theme-3 .mockup-nav-item { background: rgba(255,255,255,0.15); }
+  .theme-3 .mockup-nav-item.active { background: #D4A853; }
+  .theme-3 .mockup-main { background: #fff; border: 1px solid #E3E5EA; }
+  .theme-3 .mockup-main-title { color: #1C2743; }
+  .theme-3 .mockup-info-card { background: #F0F2F5; }
+  .theme-3 .mockup-info-card-title { color: #7B8599; }
+  .theme-3 .mockup-info-card-value { color: #1C2743; }
+  .theme-3 .mockup-chat { background: #F5F6F8; }
+  .theme-3 .mockup-avatar { background: #D4D9E3; }
+  .theme-3 .mockup-msg-bubble { background: #fff; color: #1a1a2e; }
+  .theme-3 .mockup-input { background: #fff; border: 1px solid #E0E3E9; }
+
+  /* Style 4: Minimal Light (Slate & Blue) */
+  .theme-4 .mockup { background: #FAFBFC; }
+  .theme-4 .mockup-title { color: #1E293B; }
+  .theme-4 .mockup-badge { background: #3B82F6; color: #fff; }
+  .theme-4 .mockup-sidebar { background: #1E293B; }
+  .theme-4 .mockup-sidebar-label { color: rgba(255,255,255,0.45); }
+  .theme-4 .mockup-nav-item { background: rgba(255,255,255,0.15); }
+  .theme-4 .mockup-nav-item.active { background: #60A5FA; }
+  .theme-4 .mockup-main { background: #fff; border: 1px solid #E8ECF0; }
+  .theme-4 .mockup-main-title { color: #1E293B; }
+  .theme-4 .mockup-info-card { background: #F1F5F9; }
+  .theme-4 .mockup-info-card-title { color: #94A3B8; }
+  .theme-4 .mockup-info-card-value { color: #1E293B; }
+  .theme-4 .mockup-chat { background: #F8FAFC; }
+  .theme-4 .mockup-avatar { background: #CBD5E1; }
+  .theme-4 .mockup-msg-bubble { background: #fff; color: #1a1a2e; }
+  .theme-4 .mockup-input { background: #fff; border: 1px solid #E2E8F0; }
+
+  /* ===== Info Panel ===== */
+  .style-info {
+    padding: 20px 28px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .style-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .style-desc {
+    font-size: 13px;
+    color: #777;
+    margin-top: 2px;
+  }
+  .style-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .style-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: #f0f2f5;
+    color: #666;
+  }
+  .select-btn {
+    padding: 8px 24px;
+    border-radius: 6px;
+    border: 1.5px solid #2563EB;
+    background: #fff;
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .select-btn:hover {
+    background: #2563EB;
+    color: #fff;
+  }
+  .style-card.selected .select-btn {
+    background: #2563EB;
+    color: #fff;
+  }
+
+  /* ===== Footer ===== */
+  .page-footer {
+    text-align: center;
+    padding: 32px;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .styles-grid { grid-template-columns: 1fr; }
+    .main { padding: 24px; }
+    .page-header { padding: 0 24px; }
+    .mockup-body { flex-direction: column; }
+    .mockup-sidebar { width: 100%; }
+    .mockup-info-cards { grid-template-columns: 1fr; }
+  }
+
+  /* Selection glow */
+  .style-card.selected::after {
+    content: '✓ 已选择';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      群面模拟平台 · 风格选择
+    </div>
+    <div class="user-badge">HR</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="title-section">
+    <h1>请选择您想要的界面风格</h1>
+    <p>全部使用等线字体，正式企业质感，点击卡片可查看每种风格的细节</p>
+  </div>
+
+  <div class="styles-grid">
+
+    <!-- ===== 风格 1：经典咨询蓝 ===== -->
+    <div class="style-card theme-1" onclick="selectStyle(1)" id="card-1">
+      <div class="style-card-label">风格 1</div>
+      <div class="mockup">
+        <div class="mockup-header">
+          <span class="mockup-title">经典咨询蓝</span>
+          <span class="mockup-badge">McKinsey 风格</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-sidebar-label">导航</div>
+            <div class="mockup-nav-item active"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-main-title">今日群面 · 战略咨询案例</div>
+            <div class="mockup-info-cards">
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">候选人</div>
+                <div class="mockup-info-card-value">6 人</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">当前阶段</div>
+                <div class="mockup-info-card-value">自由讨论</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">剩余时间</div>
+                <div class="mockup-info-card-value">18:42</div>
+              </div>
+            </div>
+            <div class="mockup-chat">
+              <div class="mockup-msg">
+                <div class="mockup-avatar"></div>
+                <div class="mockup-msg-bubble">我认为增长战略应聚焦亚太市场…</div>
+              </div>
+              <div class="mockup-msg">
+                <div class="mockup-avatar" style="margin-left:auto;"></div>
+                <div class="mockup-msg-bubble">同意，但欧洲的利润率更高</div>
+              </div>
+              <div class="mockup-input"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="style-info">
+        <div>
+          <div class="style-name">经典咨询蓝</div>
+          <div class="style-desc">深海军蓝侧栏 + 大面积留白，严谨克制</div>
+        </div>
+        <div class="style-tags">
+          <span class="style-tag">#0B1E3D</span>
+          <span class="style-tag">白色主背景</span>
+          <span class="style-tag">高对比度</span>
+        </div>
+        <button class="select-btn" onclick="event.stopPropagation(); selectStyle(1)">选择此风格</button>
+      </div>
+    </div>
+
+    <!-- ===== 风格 2：沉稳苍绿 ===== -->
+    <div class="style-card theme-2" onclick="selectStyle(2)" id="card-2">
+      <div class="style-card-label">风格 2</div>
+      <div class="mockup">
+        <div class="mockup-header">
+          <span class="mockup-title">沉稳苍绿</span>
+          <span class="mockup-badge">BCG 风格</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-sidebar-label">导航</div>
+            <div class="mockup-nav-item active"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-main-title">今日群面 · 战略咨询案例</div>
+            <div class="mockup-info-cards">
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">候选人</div>
+                <div class="mockup-info-card-value">6 人</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">当前阶段</div>
+                <div class="mockup-info-card-value">自由讨论</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">剩余时间</div>
+                <div class="mockup-info-card-value">18:42</div>
+              </div>
+            </div>
+            <div class="mockup-chat">
+              <div class="mockup-msg">
+                <div class="mockup-avatar"></div>
+                <div class="mockup-msg-bubble">我认为增长战略应聚焦亚太市场…</div>
+              </div>
+              <div class="mockup-msg">
+                <div class="mockup-avatar" style="margin-left:auto;"></div>
+                <div class="mockup-msg-bubble">同意，但欧洲的利润率更高</div>
+              </div>
+              <div class="mockup-input"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="style-info">
+        <div>
+          <div class="style-name">沉稳苍绿</div>
+          <div class="style-desc">深绿侧栏 + 浅绿点缀，稳重而富有生机</div>
+        </div>
+        <div class="style-tags">
+          <span class="style-tag">#1A2E1A</span>
+          <span class="style-tag">#4CAF50 强调</span>
+          <span class="style-tag">自然沉稳</span>
+        </div>
+        <button class="select-btn" onclick="event.stopPropagation(); selectStyle(2)">选择此风格</button>
+      </div>
+    </div>
+
+    <!-- ===== 风格 3：专业深蓝金 ===== -->
+    <div class="style-card theme-3" onclick="selectStyle(3)" id="card-3">
+      <div class="style-card-label">风格 3</div>
+      <div class="mockup">
+        <div class="mockup-header">
+          <span class="mockup-title">专业深蓝金</span>
+          <span class="mockup-badge">四大会计师事务所风</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-sidebar-label">导航</div>
+            <div class="mockup-nav-item active"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-main-title">今日群面 · 战略咨询案例</div>
+            <div class="mockup-info-cards">
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">候选人</div>
+                <div class="mockup-info-card-value">6 人</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">当前阶段</div>
+                <div class="mockup-info-card-value">自由讨论</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">剩余时间</div>
+                <div class="mockup-info-card-value">18:42</div>
+              </div>
+            </div>
+            <div class="mockup-chat">
+              <div class="mockup-msg">
+                <div class="mockup-avatar"></div>
+                <div class="mockup-msg-bubble">我认为增长战略应聚焦亚太市场…</div>
+              </div>
+              <div class="mockup-msg">
+                <div class="mockup-avatar" style="margin-left:auto;"></div>
+                <div class="mockup-msg-bubble">同意，但欧洲的利润率更高</div>
+              </div>
+              <div class="mockup-input"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="style-info">
+        <div>
+          <div class="style-name">专业深蓝金</div>
+          <div class="style-desc">深蓝侧栏 + 金铜强调色，高端专业感</div>
+        </div>
+        <div class="style-tags">
+          <span class="style-tag">#1C2743</span>
+          <span class="style-tag">#D4A853 金</span>
+          <span class="style-tag">权威可信</span>
+        </div>
+        <button class="select-btn" onclick="event.stopPropagation(); selectStyle(3)">选择此风格</button>
+      </div>
+    </div>
+
+    <!-- ===== 风格 4：极简灰蓝 ===== -->
+    <div class="style-card theme-4" onclick="selectStyle(4)" id="card-4">
+      <div class="style-card-label">风格 4</div>
+      <div class="mockup">
+        <div class="mockup-header">
+          <span class="mockup-title">极简灰蓝</span>
+          <span class="mockup-badge">现代科技企业风</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mockup-sidebar-label">导航</div>
+            <div class="mockup-nav-item active"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+            <div class="mockup-nav-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-main-title">今日群面 · 战略咨询案例</div>
+            <div class="mockup-info-cards">
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">候选人</div>
+                <div class="mockup-info-card-value">6 人</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">当前阶段</div>
+                <div class="mockup-info-card-value">自由讨论</div>
+              </div>
+              <div class="mockup-info-card">
+                <div class="mockup-info-card-title">剩余时间</div>
+                <div class="mockup-info-card-value">18:42</div>
+              </div>
+            </div>
+            <div class="mockup-chat">
+              <div class="mockup-msg">
+                <div class="mockup-avatar"></div>
+                <div class="mockup-msg-bubble">我认为增长战略应聚焦亚太市场…</div>
+              </div>
+              <div class="mockup-msg">
+                <div class="mockup-avatar" style="margin-left:auto;"></div>
+                <div class="mockup-msg-bubble">同意，但欧洲的利润率更高</div>
+              </div>
+              <div class="mockup-input"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="style-info">
+        <div>
+          <div class="style-name">极简灰蓝</div>
+          <div class="style-desc">柔和灰蓝 + 天蓝点缀，清爽现代</div>
+        </div>
+        <div class="style-tags">
+          <span class="style-tag">#1E293B</span>
+          <span class="style-tag">#3B82F6 蓝</span>
+          <span class="style-tag">现代简约</span>
+        </div>
+        <button class="select-btn" onclick="event.stopPropagation(); selectStyle(4)">选择此风格</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="page-footer">
+  群面模拟平台 · 风格选择预览页 · 所有方案均使用等线字体
+</div>
+
+<script>
+  let selectedId = null;
+
+  function selectStyle(id) {
+    document.querySelectorAll('.style-card').forEach(c => c.classList.remove('selected'));
+    const card = document.getElementById('card-' + id);
+    card.classList.add('selected');
+    selectedId = id;
+  }
+</script>
+
+</body>
+</html>
